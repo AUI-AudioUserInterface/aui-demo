@@ -1,8 +1,8 @@
 from __future__ import annotations
 from typing import Optional
 from auicore.runtime.core import App, AppContext  # aui-core Installed or editable
-from aui_tk.flows import menu, confirm, say_wait
-from aui_tk.prompts import say_and_get_number
+from auitk.flows import menu, confirm, say_wait
+from auitk.prompts import say_and_get_number
 
 class DemoApp(App):
     def __init__(self) -> None:
