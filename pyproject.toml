@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aui-demo"                # Paketname für pip
+version = "0.1.0"
+description = "Demo-Plugin für AUI-Core, nutzt aui-tk"
+requires-python = ">=3.11"
+#dependencies = ["aui-tk>=0.1.0"]
+dependencies = [
+  "aui-tk @ file:///home/roman/localrepo/python/aui-tk"
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["auidemo*"]
+
+[project.entry-points."ivrapp.plugins"]
+demo = "auidemo.app:factory"
