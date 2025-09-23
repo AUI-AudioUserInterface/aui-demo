@@ -6,9 +6,9 @@ from auicore.runtime.core import App, AppContext
 # auitk
 from auitk.widgets.inputlabel import InputLabel
 from auitk.widgets.label import Label
-from auitk.core.input import read_input_event
-from auitk.core.types import AuiEventConfig
+from auitk.widgets.menu import Menu
 from auitk.core.config import set_double_key_window
+
 class DemoApp(App):
     def __init__(self) -> None:
         self._ctx: Optional[AppContext] = None
@@ -26,37 +26,16 @@ class DemoApp(App):
         # Begrüßung
         label = Label("Willkommen beim A U I Demo")
         await label.render(ctx)
-
-        pin = await InputLabel(
-            text="Bitte gib deine vierstellige Pin ein.",
-            max_len=4,
-            enforce_exact_length=True,
-            auto_submit_on_full=True,
-            show_help=True,
-            timeout=15.0,
-            wait=True,
-        ).render(ctx)
-
-        if pin is not None:
-            await ctx.say(f"Pin empfangen: {pin}", wait=True)
+        menu_items=[]
+        for i in range(1, 101):
+            menu_items.append(str(f'Eintrag {i}'))
+        main_menu = Menu(title="Main Menu", items=menu_items)
+        
+        entry = await main_menu.render(ctx)
+        if entry is None:
+            await ctx.say("Auswahl abgebrochen")
         else:
-            await ctx.say("Keine gültige Pin empfangen.", wait=True)
-
-        # --- Beispiel 2: beliebig lange Zahl, Abschluss mit ## oder Inaktivität ---
-        number = await InputLabel(
-            text="Bitte gib eine beliebig lange Zahl ein und bestätige mit Doppel-Raute.",
-            max_len=0,                     # 0 = unbegrenzt
-            submit_on_inactivity=5.0,      # nach 5 s Pause automatisch abschließen
-            show_help=True,
-            timeout=20.0,
-            wait=True,
-        ).render(ctx)
-
-        if number is not None:
-            await ctx.say(f"Zahl empfangen: {number}", wait=True)
-        else:
-            await ctx.say("Keine Zahl empfangen.", wait=True)
-
+            await ctx.say(f"Sie haben {entry} ausgewählt.")
         await ctx.say("Anwendung beendet.", wait=True)
 
     async def stop(self) -> None:
