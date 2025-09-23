@@ -27,15 +27,15 @@ class DemoApp(App):
         label = Label("Willkommen beim A U I Demo")
         await label.render(ctx)
         menu_items=[]
-        for i in range(1, 101):
+        for i in range(1, 25):
             menu_items.append(str(f'Eintrag {i}'))
-        main_menu = Menu(title="Main Menu", items=menu_items)
+        main_menu = Menu(title="Hauptmenü", items=menu_items)
         
         entry = await main_menu.render(ctx)
         if entry is None:
             await ctx.say("Auswahl abgebrochen")
         else:
-            await ctx.say(f"Sie haben {entry} ausgewählt.")
+            await ctx.say(f"Sie haben dein Eintrag mit Index {entry} ausgewählt.")
         await ctx.say("Anwendung beendet.", wait=True)
 
     async def stop(self) -> None:
