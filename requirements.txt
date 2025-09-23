@@ -1,0 +1,3 @@
+# Eigene Projekte
+-e ./auicore
+-e ./auitk
